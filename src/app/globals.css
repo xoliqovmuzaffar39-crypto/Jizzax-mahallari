@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --color-jizzax-blue: #0ea5e9;
+  --color-jizzax-blue-dark: #0284c7;
+  --color-jizzax-green: #22c55e;
+  --color-jizzax-green-dark: #16a34a;
+  
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer utilities {
+  .glass-effect {
+    @apply bg-white/70 backdrop-blur-md border border-white/20;
+  }
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+  .transform-style-3d {
+    transform-style: preserve-3d;
+  }
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+  .rotate-y-180 {
+    transform: rotateY(180deg);
+  }
+  .perspective-\[1000px\] {
+    perspective: 1000px;
+  }
+}
+
+:root {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0f172a;
+    --foreground: #f8fafc;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}

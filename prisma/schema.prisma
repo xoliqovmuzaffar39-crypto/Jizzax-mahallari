@@ -1,0 +1,95 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Mahalla {
+  id               Int      @id @default(autoincrement())
+  name             String
+  population       Int
+  households       Int
+  history          String?
+  mapUrl           String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  xodimlar         Xodim[]
+  tashkilotlar     Tashkilot[]
+  tadbirkorlar     Tadbirkor[]
+  investitsiyalar  Investitsiya[]
+  murojaatlar      Murojaat[]
+}
+
+model Xodim {
+  id        Int      @id @default(autoincrement())
+  mahallaId Int
+  role      String   // E.g. "Mahalla Raisi"
+  name      String
+  imageUrl  String?
+  color     String?
+  tasks     String?
+  phone     String?
+  createdAt DateTime @default(now())
+
+  mahalla   Mahalla  @relation(fields: [mahallaId], references: [id], onDelete: Cascade)
+}
+
+model Tashkilot {
+  id          Int      @id @default(autoincrement())
+  mahallaId   Int
+  name        String
+  description String?
+  category    String   // E.g. "Maktab", "Poliklinika"
+  address     String?
+  createdAt   DateTime @default(now())
+
+  mahalla     Mahalla  @relation(fields: [mahallaId], references: [id], onDelete: Cascade)
+}
+
+model Tadbirkor {
+  id          Int      @id @default(autoincrement())
+  mahallaId   Int
+  name        String
+  category    String   // One of 16 categories
+  address     String?
+  contact     String?
+  createdAt   DateTime @default(now())
+
+  mahalla     Mahalla  @relation(fields: [mahallaId], references: [id], onDelete: Cascade)
+}
+
+model Investitsiya {
+  id          Int      @id @default(autoincrement())
+  mahallaId   Int
+  title       String
+  type        String   // "Yer" or "Bino"
+  description String?
+  area        Float?   // in square meters
+  auctionUrl  String?
+  createdAt   DateTime @default(now())
+
+  mahalla     Mahalla  @relation(fields: [mahallaId], references: [id], onDelete: Cascade)
+}
+
+model Murojaat {
+  id        Int      @id @default(autoincrement())
+  mahallaId Int
+  fullName  String
+  phone     String
+  message   String
+  status    String   @default("NEW") // "NEW", "IN_PROGRESS", "RESOLVED"
+  createdAt DateTime @default(now())
+
+  mahalla   Mahalla  @relation(fields: [mahallaId], references: [id], onDelete: Cascade)
+}
+
+model Admin {
+  id        Int      @id @default(autoincrement())
+  username  String   @unique
+  password  String   // In real app, this should be hashed
+  createdAt DateTime @default(now())
+}
