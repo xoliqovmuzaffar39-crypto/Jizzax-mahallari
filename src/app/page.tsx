@@ -56,7 +56,7 @@ export default async function Home() {
             <p className="text-slate-600">Shahrimizdagi 34 ta mahalla bo'yicha to'liq va ishonchli ma'lumotlar tarmog'i</p>
           </div>
           <div className="grid grid-cols-2 shadow-sm rounded-xl p-2 bg-white/40 border border-slate-100 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
-            {mahallalar.map((mahalla) => (
+            {mahallalar.map((mahalla: any) => (
               <Link 
                 href={`/mahalla/${mahalla.id}`} 
                 key={mahalla.id}
